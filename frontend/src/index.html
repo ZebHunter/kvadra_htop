@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kvadra_htop — монитор ресурсов</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">kvadra_htop</div>
+      <div class="status" id="status">подключение…</div>
+    </header>
+
+    <main class="grid">
+      <section class="panel" aria-label="Сводка">
+        <h2>Сводка</h2>
+        <div class="metrics">
+          <div class="metric">
+            <span class="label">Load avg</span>
+            <span class="value mono" id="load">—</span>
+          </div>
+          <div class="metric">
+            <span class="label">CPU</span>
+            <span class="value mono" id="cpu">—</span>
+            <div class="bar"><div class="bar-fill" id="cpu-bar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="label">Память</span>
+            <span class="value mono" id="mem">—</span>
+            <div class="bar"><div class="bar-fill" id="mem-bar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel grow" aria-label="Процессы">
+        <h2>Процессы (топ по CPU)</h2>
+        <div class="table-wrap">
+          <table class="proc-table">
+            <thead>
+              <tr>
+                <th class="right">PID</th>
+                <th>STATE</th>
+                <th class="right">CPU%</th>
+                <th class="right">RSS</th>
+                <th>COMMAND</th>
+              </tr>
+            </thead>
+            <tbody id="proc-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

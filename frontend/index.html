@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kvadra htop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>kvadra htop</h1>
+      <p class="subtitle">мониторинг ресурсов Linux · <span id="status">подключение…</span></p>
+    </header>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="cpu-title">
+        <h2 id="cpu-title">CPU</h2>
+        <motion-bar id="cpu-bar" value="0" label="CPU"></motion-bar>
+        <p class="metric-value"><span id="cpu-value">0.0</span>%</p>
+        <p class="metric-hint">
+          load: <span id="load-1">—</span> · <span id="load-5">—</span> · <span id="load-15">—</span>
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="mem-title">
+        <h2 id="mem-title">Память</h2>
+        <motion-bar id="mem-bar" value="0" label="RAM"></motion-bar>
+        <p class="metric-value"><span id="mem-used">—</span> / <span id="mem-total">—</span></p>
+      </section>
+
+      <section class="card card-wide" aria-labelledby="proc-title">
+        <h2 id="proc-title">Процессы (top по CPU)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Имя</th>
+                <th>Сост.</th>
+                <th class="num">CPU%</th>
+                <th class="num">RSS</th>
+              </tr>
+            </thead>
+            <tbody id="proc-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <code>GET /api/metrics</code> · обновление каждые 1 с
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
